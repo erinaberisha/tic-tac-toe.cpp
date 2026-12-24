@@ -50,10 +50,19 @@ void Game::run() {
     while (again == 'p' || again == 'P') {
         int mode = 0;
         std::cout << "=== TIC-TAC-TOE ===\n1) Dy lojtarë\n2) Kundër kompjuterit\nZgjedhja: ";
-        std::cin >> mode;
+        if (!(std::cin >> mode)) {
+            if (std::cin.eof()) std::exit(0);
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            mode = 1;
+        }
         playRound(mode == 2);
+
         std::cout << "Lojë e re? (p/j): ";
-        std::cin >> again;
+        if (!(std::cin >> again)) {
+            if (std::cin.eof()) std::exit(0);
+            break;
+        }
     }
     std::cout << "Faleminderit që luajtët!\n";
 }
